@@ -10,7 +10,8 @@
   <meta property="og:description" content="Daily local business intelligence &amp; operations monitoring for small and midsize businesses.">
   <meta property="og:url" content="https://magnoliabrief.com/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,8 +52,8 @@
     header.site { padding: 26px 0; border-bottom: 1px solid var(--line); }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--green); }
-    .brand svg { width: 30px; height: 30px; flex: none; }
-    .brand span { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; }
+    .brand img { width: 32px; height: 32px; flex: none; display: block; border-radius: 7px; }
+    .brand span { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
     .nav-links { display: flex; gap: 28px; align-items: center; }
     .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
     .nav-links a:hover { color: var(--green); }
@@ -129,28 +130,81 @@
     }
     @media (max-width: 560px) {
       .services, .steps { grid-template-columns: 1fr; }
-      .nav-links a:not(.btn) { display: none; }
       body { font-size: 16px; }
+      header.site { padding: 18px 0; }
+      .nav { flex-wrap: wrap; row-gap: 12px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 12px; }
+      .nav-links a { font-size: 0.9rem; }
     }
+
+    /* Focus */
+    :focus-visible { outline: 3px solid #b8860b; outline-offset: 3px; border-radius: 4px; }
+    .cta :focus-visible, .brief-card .top :focus-visible { outline-color: #f4d27a; }
+    button { font: inherit; }
+
+    /* Modal */
+    body.modal-open { overflow: hidden; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(27, 38, 31, .58);
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 40px); overflow-y: auto;
+      background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .5); padding: 36px 34px 30px;
+    }
+    .modal h2 { font-size: 1.75rem; padding-right: 36px; }
+    .modal .sub { color: var(--muted); margin: 10px 0 22px; font-size: .98rem; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--cream); color: var(--green); font-size: 1.5rem; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--cream-2); }
+    .field { margin-bottom: 18px; }
+    .field label, .field .label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 8px; color: var(--ink); }
+    .field .label small { font-weight: 400; color: var(--muted); }
+    .field select, .field input[type=text] {
+      width: 100%; padding: 11px 13px; border: 1px solid #b9ae98; border-radius: 9px; background: #fff;
+      color: var(--ink); font: inherit; font-size: 1rem;
+    }
+    .field select:focus, .field input[type=text]:focus { border-color: var(--green); }
+    .modal-actions { display: grid; gap: 10px; margin-top: 24px; }
+    .mbtn {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 13px 18px; border-radius: 999px; font-weight: 600; font-size: .98rem; text-decoration: none;
+      cursor: pointer; border: 1.5px solid var(--green); text-align: center;
+    }
+    .mbtn.primary { background: var(--green); color: #fbf8f1 !important; }
+    .mbtn.primary:hover { background: var(--green-2); border-color: var(--green-2); }
+    .mbtn.secondary { background: transparent; color: var(--green) !important; }
+    .mbtn.secondary:hover { background: var(--sage); }
+    .copy-status { min-height: 1.5em; margin: 12px 0 0; font-size: .92rem; color: var(--green); text-align: center; font-weight: 500; }
+    .fallback { margin-top: 10px; }
+    .fallback[hidden] { display: none; }
+    .fallback label { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 6px; }
+    .fallback input { width: 100%; padding: 10px 12px; border: 1px solid #b9ae98; border-radius: 9px; font: inherit; background: #fff; }
+
+    @media (max-width: 560px) {
+      .modal-backdrop { padding: 12px; align-items: flex-end; }
+      .modal { padding: 30px 20px 24px; border-radius: 16px; max-height: calc(100vh - 24px); }
+      .modal h2 { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header class="site">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Magnolia Brief home">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <ellipse cx="16" cy="11" rx="5.2" ry="9" fill="#1f4a35" transform="rotate(-30 16 11)"/>
-          <ellipse cx="16" cy="11" rx="5.2" ry="9" fill="#2f6a4c" transform="rotate(30 16 11)"/>
-          <ellipse cx="16" cy="10" rx="4" ry="8" fill="#3f7d5b"/>
-          <path d="M16 18v10" stroke="#1f4a35" stroke-width="2" stroke-linecap="round"/>
-          <path d="M9 24c3 1 5 2 7 4 2-2 4-3 7-4" fill="none" stroke="#1f4a35" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
+        <img src="assets/logo-badge.png" alt="" width="32" height="32" decoding="async">
         <span>Magnolia Brief</span>
       </a>
       <nav class="nav-links" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#how">How it works</a>
-        <a class="btn small" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief">Request a sample</a>
+        <a class="btn small js-sample" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief" aria-haspopup="dialog">Request a sample</a>
       </nav>
     </div>
   </header>
@@ -163,7 +217,7 @@
           <h1>Know what happened in your market before the day begins.</h1>
           <p class="lede">Magnolia Brief watches public records, permits, inspections, municipal bids, and customer reviews every morning, so local operators get a crisp brief in their inbox before 8 AM. No software dashboards to learn.</p>
           <div class="hero-actions">
-            <a class="btn" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief">Request a free sample brief</a>
+            <a class="btn js-sample" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief" aria-haspopup="dialog">Request a free sample brief</a>
             <a class="textlink" href="#services">See what we track</a>
           </div>
         </div>
@@ -270,14 +324,156 @@
       <div class="wrap">
         <h2>See your market in a sample brief</h2>
         <p>Tell us your market and what you'd like to track, and we'll send you a free sample brief.</p>
-        <a class="btn" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief">Request a free sample brief</a>
-        <span class="email">or email <a href="mailto:hello@magnoliabrief.com">hello@magnoliabrief.com</a></span>
+        <a class="btn js-sample" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief" aria-haspopup="dialog">Request a free sample brief</a>
+        <span class="email">or email <a class="js-sample" href="mailto:hello@magnoliabrief.com" aria-haspopup="dialog">hello@magnoliabrief.com</a></span>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Magnolia Brief · Oxford, Mississippi · <a href="mailto:hello@magnoliabrief.com">hello@magnoliabrief.com</a></div>
+    <div class="wrap">© 2026 Magnolia Brief · Oxford, Mississippi · <a class="js-sample" href="mailto:hello@magnoliabrief.com" aria-haspopup="dialog">hello@magnoliabrief.com</a></div>
   </footer>
+
+  <div class="modal-backdrop" id="sample-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sample-title" aria-describedby="sample-desc">
+      <button type="button" class="modal-close" id="sample-close" aria-label="Close">&times;</button>
+      <p class="eyebrow">Free sample brief</p>
+      <h2 id="sample-title">Request a sample brief</h2>
+      <p class="sub" id="sample-desc">Tell us a little about what you'd like to see (optional), then choose how to send your note to <strong>hello@magnoliabrief.com</strong>.</p>
+
+      <div class="field">
+        <label for="sample-brief">Which brief? <small style="font-weight:400;color:var(--muted)">(optional)</small></label>
+        <select id="sample-brief">
+          <option value="">Not sure yet</option>
+          <option>Building permit leads</option>
+          <option>Municipal bids &amp; grants</option>
+          <option>New business &amp; LLC filings</option>
+          <option>Health inspection alerts</option>
+          <option>Liquor license filings</option>
+          <option>Google review reply drafts</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sample-market">Your city or market <small style="font-weight:400;color:var(--muted)">(optional)</small></label>
+        <input type="text" id="sample-market" placeholder="e.g., Nashville, TN" autocomplete="address-level2" maxlength="80">
+      </div>
+
+      <div class="modal-actions">
+        <a class="mbtn primary" id="sample-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@magnoliabrief.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+        <a class="mbtn secondary" id="sample-mailto" href="mailto:hello@magnoliabrief.com?subject=Free%20sample%20brief">Open in Mail app</a>
+        <button type="button" class="mbtn secondary" id="sample-copy">Copy email (hello@magnoliabrief.com)</button>
+      </div>
+      <p class="copy-status" id="sample-status" role="status" aria-live="polite"></p>
+      <div class="fallback" id="sample-fallback" hidden>
+        <label for="sample-fallback-input">Copy didn't work automatically. Select this address and copy it:</label>
+        <input type="text" id="sample-fallback-input" readonly value="hello@magnoliabrief.com">
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var EMAIL = "hello@magnoliabrief.com";
+    var backdrop = document.getElementById("sample-modal");
+    var dialog = backdrop.querySelector(".modal");
+    var closeBtn = document.getElementById("sample-close");
+    var briefSel = document.getElementById("sample-brief");
+    var marketIn = document.getElementById("sample-market");
+    var gmail = document.getElementById("sample-gmail");
+    var mailto = document.getElementById("sample-mailto");
+    var copyBtn = document.getElementById("sample-copy");
+    var status = document.getElementById("sample-status");
+    var fallback = document.getElementById("sample-fallback");
+    var fallbackIn = document.getElementById("sample-fallback-input");
+    var lastFocus = null;
+
+    function compose() {
+      var brief = briefSel.value;
+      var market = marketIn.value.trim();
+      var subject = "Free sample brief" + (market ? " - " + market : "");
+      var lines = ["Hi Magnolia Brief,", "", "I'd like a free sample brief."];
+      if (brief) lines.push("Brief: " + brief);
+      if (market) lines.push("City or market: " + market);
+      lines.push("", "Thank you");
+      return { subject: subject, body: lines.join("\n") };
+    }
+    function updateLinks() {
+      var c = compose();
+      gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL +
+        "&su=" + encodeURIComponent(c.subject) + "&body=" + encodeURIComponent(c.body);
+      mailto.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(c.subject) +
+        "&body=" + encodeURIComponent(c.body);
+    }
+    briefSel.addEventListener("change", updateLinks);
+    marketIn.addEventListener("input", updateLinks);
+
+    function openModal(trigger) {
+      lastFocus = trigger || document.activeElement;
+      status.textContent = "";
+      fallback.hidden = true;
+      updateLinks();
+      backdrop.hidden = false;
+      document.body.classList.add("modal-open");
+      briefSel.focus();
+    }
+    function closeModal() {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); setTimeout(function () { if (backdrop.hidden) lastFocus.focus({ preventScroll: true }); }, 0); }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".js-sample"), function (el) {
+      el.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        openModal(el);
+      });
+    });
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("mousedown", function (e) { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (backdrop.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+      if (e.key === "Tab") {
+        var f = Array.prototype.filter.call(
+          dialog.querySelectorAll('button, a[href], select, input, [tabindex]:not([tabindex="-1"])'),
+          function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function copied() { status.textContent = "Copied! " + EMAIL + " is on your clipboard."; }
+    function failed() {
+      status.textContent = "";
+      fallback.hidden = false;
+      fallbackIn.focus();
+      fallbackIn.select();
+    }
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(copied, function () { legacyCopy() ? copied() : failed(); });
+      } else {
+        legacyCopy() ? copied() : failed();
+      }
+    });
+    updateLinks();
+  })();
+  </script>
 </body>
 </html>
